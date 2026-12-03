@@ -39,7 +39,12 @@ input,select,textarea{border:1px solid var(--ln);background:var(--pn);border-rad
 .side{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
 .side #plist{overflow-y:auto;flex:1;min-height:0;margin:0 -4px;padding:0 4px}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.app .side{order:-1;position:static;max-height:none}
- .side #plist{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding-bottom:6px}.side .pr{flex:none;width:245px;border:1px solid var(--ln);border-radius:10px;padding:6px 8px}.side .pe{flex:none;width:260px}.side .hint{display:none}}
+ .side .hint{display:none}.side:not(.open) #plist,.side:not(.open) .addp,.side:not(.open) h3 .ib{display:none}.side.ppl h3{margin:0}.side.open.ppl h3{margin-bottom:8px}
+ .pdt{display:inline-flex!important}.side h3>span{display:none}
+ .side .sw{width:26px;height:26px;border-radius:7px;background:none;border:2px solid var(--ln)}.side .sw::after{content:"✓";background:none;box-shadow:none;color:#fff;font-size:15px;font-weight:700;width:auto;height:auto;top:1px;left:5px;opacity:0}
+ .side .sw[aria-pressed=true]{background:var(--c,#2e9e5b);border-color:var(--c,#2e9e5b)}.side .sw[aria-pressed=true]::after{left:5px;opacity:1}
+ .side .pr{padding:9px 0}}
+.pdt{display:none;flex:1;align-items:center;justify-content:space-between;gap:8px;border:0;background:none;padding:2px 0;font:700 17px "Inter Tight",Inter,system-ui,sans-serif;text-align:left}.pdt small{font:500 13px Inter,system-ui,sans-serif;color:var(--mut)}.pdt i{font-style:normal;transition:transform .2s;color:var(--mut)}.side.open .pdt i{transform:rotate(180deg)}
 .card{background:var(--pn);border:1px solid var(--ln);border-radius:14px}
 .dbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--ln)}
 .dbar h2{font-size:22px;flex:1;min-width:200px}
@@ -6058,7 +6063,13 @@ kDkdyigD/9k="/>
 
 
 <style>
-.gantt{margin-top:14px;padding:12px;overflow-x:auto}@media(max-width:600px){.gg{min-width:640px}}
+.gantt{margin-top:14px;padding:12px;overflow-x:auto}.ag{display:none}
+@media(max-width:600px){.gg{display:none!important}.ag{display:grid}#gempty{display:none}.gh h3{font-size:16px}}
+.ag .ad{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start;padding:9px 6px;border:0;border-top:1px solid var(--ln);background:none;border-radius:0;text-align:left;width:100%;min-height:52px}
+.ag .ad:first-child{border-top:0}.ag .ad.on{background:var(--pn2);border-radius:10px;border-color:transparent}.ag .ad.on+.ad{border-color:transparent}
+.ag .dd{display:grid;line-height:1.1}.ag .dd small{font-size:12px;color:var(--mut);text-transform:capitalize}.ag .dd b{font:700 20px "Inter Tight",Inter,system-ui,sans-serif}.ag .t .dd b{color:var(--red)}.ag .we .dd{opacity:.6}
+.ag .al{display:flex;flex-wrap:wrap;gap:5px;padding-top:2px}.ag .ap{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 9px 3px 7px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,var(--pn));max-width:100%}
+.ag .ap i{width:8px;height:8px;border-radius:2px;background:var(--c);flex:none}.ag .ap span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ag .ap.dn{opacity:.5;text-decoration:line-through}.ag .free{font-size:13px;color:var(--mut);padding-top:5px}
 .gh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.gh h3{font-size:17px;flex:1}
 .gg{display:grid;grid-template-columns:150px repeat(21,minmax(0,1fr));gap:3px 0;font-size:12px}
 @media(max-width:600px){.gg{grid-template-columns:84px repeat(21,minmax(0,1fr))}}
@@ -6069,7 +6080,7 @@ kDkdyigD/9k="/>
 .gb.dn{opacity:.3;background:repeating-linear-gradient(45deg,var(--c) 0 6px,transparent 6px 10px)}.gl.dn{text-decoration:line-through;color:var(--mut)}
 .gcol{grid-row:1/-1;border-left:2px solid var(--red);pointer-events:none;justify-self:center;width:0}
 </style>
-<section class="card gantt"><div class="gh"><h3>Calendario attività</h3><button class="ib" id="wprev">◀ settimana</button><button class="ib" id="wnext">settimana ▶</button></div><div class="gg" id="gg"></div><p class="mut sm" id="gempty" style="margin:6px 0 0"></p></section>
+<section class="card gantt"><div class="gh"><h3>Calendario attività <small class="mut sm" id="wlab" style="font-weight:500"></small></h3><button class="ib" id="wprev">◀ settimana</button><button class="ib" id="wnext">settimana ▶</button></div><div class="gg" id="gg"></div><div class="ag" id="ag"></div><p class="mut sm" id="gempty" style="margin:6px 0 0"></p></section>
 
 <style>
 .selp{margin-top:14px;padding:14px;display:grid;gap:10px}
@@ -6112,7 +6123,7 @@ kDkdyigD/9k="/>
  #dinp{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}#dprev{order:0}#dlab{order:1}#dtoday{order:2;padding:6px 10px}#dnext{order:3}
  .dbar button{min-height:38px;padding:4px}
  .mtools{gap:5px;padding:6px 8px;flex-wrap:nowrap;overflow-x:auto}.mtools .chip{flex:none}.mtools>span[style]{display:none}.mtools .chip{min-height:30px;padding:2px 9px;font-size:12px}.mtools .mut{display:none}
- .gantt,.selp{margin-top:10px}.selp{padding:10px;gap:8px}.selp .row .mut{display:none}
+ .gantt,.selp{margin-top:18px}.side{margin-bottom:4px}.app{gap:18px}.lt{margin-top:28px!important}.selp{padding:10px;gap:8px}.selp .row .mut{display:none}
  .mi{padding:7px 9px;gap:8px}.mi .av.s{width:22px;height:22px;font-size:10px}
  .lt{margin:20px 0 8px;gap:6px}.lt h2{font-size:20px;min-width:0;width:100%}
  .seg{width:100%;overflow-x:auto}.seg button{flex:1 0 auto;font-size:13px;padding:6px 10px;min-height:36px;white-space:nowrap}
@@ -6149,7 +6160,7 @@ kDkdyigD/9k="/>
 .bk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--mut)}
 </style>
 </main>
-<aside class="card ppl side"><h3><span>Persone</span><button class="ib sm" id="pall">Tutti</button><button class="ib sm" id="pnone">Nessuno</button></h3>
+<aside class="card ppl side" id="side"><h3><button class="pdt" id="pdt" aria-expanded="false"><span>Persone <small id="pdts"></small></span><i>▾</i></button><span>Persone</span><button class="ib sm" id="pall">Tutti</button><button class="ib sm" id="pnone">Nessuno</button></h3>
  <div id="plist"></div>
  <form class="addp ed" id="addp"><input id="addpn" placeholder="Aggiungi persona" maxlength="40" aria-label="Nome nuova persona"><button class="pri">＋</button></form>
  <p class="mut sm hint" style="margin:10px 0 0">Gli switch mostrano sulla mappa e nelle liste solo le attività delle persone accese.</p>
@@ -6324,13 +6335,18 @@ function renderGantt(){
   h+=`<span class="gl${m.done?' dn':''}" style="grid-row:${r}" data-m="${esc(m.id)}" title="${esc(m.title)}">${esc(m.title)}</span><button class="gb${m.done?' dn':''}" style="grid-row:${r};grid-column:${s+2}/${e+3};--c:${okc(m.color)}" data-m="${esc(m.id)}" aria-label="${esc(m.title)}"></button>`});
  const di=days.indexOf(day);if(di>=0&&ms.length)h+=`<span class="gcol" style="grid-column:${di+2};grid-row:2/${ms.length+2}"></span>`;
  $('gg').innerHTML=h;
+ const wd=[...Array(7)].map((_,i)=>addD(wk,7+i));$('wlab').textContent=narrow()?`${fmt(wd[0])} – ${fmt(wd[6])}`:'';
+ $('ag').innerHTML=wd.map(d=>{const x=pd(d),we=x.getDay()%6==0,am=macros().filter(m=>mVis(m)&&actOn(m,d));
+  return `<button class="ad${we?' we':''}${d==TODAY?' t':''}${d==day?' on':''}" data-d="${d}"><span class="dd"><small>${esc(x.toLocaleDateString('it-IT',{weekday:'short'}))}</small><b>${x.getDate()}</b></span><span class="al">${am.length?am.map(m=>`<span class="ap${m.done?' dn':''}" style="--c:${okc(m.color)}"><i></i><span>${esc(m.title)}</span></span>`).join(''):'<span class="free">Nessuna attività</span>'}</span></button>`}).join('');
  $('gempty').textContent=ms.length?'':`Nessuna attività tra il ${fmt(wk)} e il ${fmt(end)} per le persone selezionate.`;
 }
+$('ag').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d)setDay(d.dataset.d)});
 $('gg').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d)return setDay(d.dataset.d);const m=e.target.closest('[data-m]');if(m)focusMacro(m.dataset.m)});
 function focusMacro(id){openM.add(id);const m=S.macros.find(x=>x.id==id);lmode=m&&m.done?'done':'all';renderList();const el=document.querySelector(`#acc details[data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 
 /* ---------- persone ---------- */
 function renderPeople(){
+ const tot=live(S.people).length,on=live(S.people).filter(p=>!hidden.has(p.id)).length;$('pdts').textContent=on==tot?`· tutte (${tot})`:`· ${on} di ${tot}`;$('side').classList.toggle('open',pOpen);$('pdt').setAttribute('aria-expanded',pOpen);
  const cnt=id=>macros().filter(m=>(m.people||[]).includes(id)&&occ(m,day)).length;
  const ps=live(S.people).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
  $('plist').innerHTML=ps.map(p=>{const on=!hidden.has(p.id),c=okc(p.color),n=cnt(p.id);
@@ -6347,6 +6363,7 @@ $('plist').addEventListener('click',e=>{const t=e.target.closest('[data-pt]');
   if(a=='del'){patch('people',id,{deleted:true});toast('Persona rimossa',()=>patch('people',id,{deleted:false}))}
   renderPeople()}});
 $('addp').onsubmit=e=>{e.preventDefault();const n=$('addpn').value.trim();if(!n)return;$('addpn').value='';put('people',{id:uid(),name:n,color:PAL[live(S.people).length%PAL.length],created:Date.now()})};
+let pOpen=false;$('pdt').onclick=()=>{pOpen=!pOpen;renderPeople()};
 $('pall').onclick=()=>{hidden.clear();noOwner=true;ls.set('hub.hid',[]);ls.set('hub.noown',true);renderAll()};
 $('pnone').onclick=()=>{hidden=new Set(S.people.map(p=>p.id));noOwner=false;ls.set('hub.hid',[...hidden]);ls.set('hub.noown',false);renderAll()};
 
