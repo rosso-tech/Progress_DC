@@ -6076,6 +6076,7 @@ kDkdyigD/9k="/>
 .selp .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pl{display:inline-flex;align-items:center;gap:4px;background:var(--pn2);border-radius:999px;padding:2px 4px 2px 11px;font-size:14px}
 .pl button{border:0;background:none;min-height:30px;padding:0 6px}
+.mt{flex:1;display:grid;min-width:0}.mt b,.mt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt small{color:var(--mut);font-size:13px}
 .mi{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--pn2);cursor:pointer;border:0;width:100%;text-align:left}
 .dot{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
 </style>
@@ -6088,7 +6089,7 @@ kDkdyigD/9k="/>
 .acc summary{list-style:none;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary::after{content:"›";font-size:24px;color:var(--mut);transform:rotate(90deg);transition:transform .2s}.acc details[open] summary::after{transform:rotate(-90deg)}
-.sm1{flex:1}.sm1 b{display:block;font-family:"Inter Tight";font-size:17px}.sm1 small{color:var(--mut);font-size:13px}
+.sm1{flex:1}.sm1 b{display:block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:17px}.sm1 small{color:var(--mut);font-size:13px}
 .ck{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--ln);color:transparent;font-weight:700;flex:none}.ck:hover{border-color:#2e9e5b;color:#2e9e5b}.ck[aria-pressed=true]{background:#2e9e5b;border-color:#2e9e5b;color:#fff}
 .mdone .sm1 b{color:var(--mut)}.mdone .dot{opacity:.4}
 .bar{width:70px;height:6px;border-radius:3px;background:var(--ln);overflow:hidden;flex:none}.bar i{display:block;height:100%;background:#2e9e5b}
@@ -6101,16 +6102,49 @@ kDkdyigD/9k="/>
 .mc textarea{grid-column:2/-1;min-height:60px}
 .mc .by{grid-column:2/-1;font-size:12px;color:var(--mut);margin:-4px 0 0 11px}
 .mc.ad{border-top:1px dashed var(--ln);padding-top:10px;margin-top:4px}
-@media(max-width:700px){.mc{grid-template-columns:28px minmax(0,1fr) 40px 40px}.mc select,.mc input[type=date]{grid-column:2/-1}.mc.ad button{grid-column:2/-1}}
+.hidem{}
+@media(max-width:600px){
+ .wrap{padding:10px 10px 40px}
+ .top{gap:8px;margin-bottom:10px}.top h1{font-size:24px}#sub{display:none}.top>div:last-child{width:100%;flex-wrap:nowrap!important}
+ .sync{min-width:0;flex:1;padding:5px 10px;font-size:12px}.sync span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#meb{flex:none;min-height:32px;padding:3px 10px}
+ .dbar{display:grid;grid-template-columns:40px minmax(0,1fr) auto 40px;gap:6px;padding:8px}
+ .dbar h2{font-size:18px;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.dbar h2 .today{font-size:15px}
+ #dinp{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}#dprev{order:0}#dlab{order:1}#dtoday{order:2;padding:6px 10px}#dnext{order:3}
+ .dbar button{min-height:38px;padding:4px}
+ .mtools{gap:5px;padding:6px 8px;flex-wrap:nowrap;overflow-x:auto}.mtools .chip{flex:none}.mtools>span[style]{display:none}.mtools .chip{min-height:30px;padding:2px 9px;font-size:12px}.mtools .mut{display:none}
+ .gantt,.selp{margin-top:10px}.selp{padding:10px;gap:8px}.selp .row .mut{display:none}
+ .mi{padding:7px 9px;gap:8px}.mi .av.s{width:22px;height:22px;font-size:10px}
+ .lt{margin:20px 0 8px;gap:6px}.lt h2{font-size:20px;min-width:0;width:100%}
+ .seg{width:100%;overflow-x:auto}.seg button{flex:1 0 auto;font-size:13px;padding:6px 10px;min-height:36px;white-space:nowrap}
+ #q{flex:1;min-width:0}#newm{padding:6px 12px;white-space:nowrap}
+ .acc summary{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto 14px;gap:8px;padding:10px}
+ .acc summary .dot{display:none}.acc summary::after{font-size:20px}
+ .ck{width:30px;height:30px}
+ .sm1 b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sm1 small{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .acc summary .bar{display:none}.acc summary .av.s{width:22px;height:22px;font-size:10px}
+ .body{padding:0 10px 10px;gap:2px}
+ .mc{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) 32px 32px;gap:4px 6px;padding:6px 0;border-top:1px solid var(--ln)}
+ .mc>input[type=checkbox]{grid-row:1;grid-column:1}.mc .tx{grid-column:2/4;grid-row:1;padding:6px 8px;font-size:15px}
+ .mc>[data-xa=note]{grid-column:4;grid-row:1}.mc>[data-xa=del]{grid-column:5;grid-row:1}.mc .by{grid-row:3}.mc textarea{grid-row:4}
+ .mc select,.mc input[type=date]{min-height:34px;padding:4px 8px;font-size:14px}
+ .mc>select{grid-column:2;grid-row:2}.mc>input[type=date]{grid-column:3/6;grid-row:2}
+ .mc .ib{min-height:32px;padding:2px}.mc textarea{grid-column:2/-1}.mc .by{margin-left:8px}
+ .mc.ad{border-top:1px dashed var(--ln)}.mc.ad>input[name=t]{grid-column:2/-1;grid-row:1}.mc.ad>select{grid-column:2;grid-row:2}.mc.ad>input[type=date]{grid-column:3/-1;grid-row:2}.mc.ad>button{grid-column:2/-1!important;grid-row:3;min-height:38px}
+ .foot{gap:6px}.foot>[data-ma=done]{width:100%}.foot button{font-size:13px;min-height:36px;padding:4px 10px}
+ .meta{font-size:13px}
+ .gh h3{font-size:16px}.gh .ib{font-size:13px;padding:4px 6px}
+}
 .foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:14px}.foot .del{margin-left:auto;color:var(--red)}
 .meta{font-size:14px;color:var(--mut);background:var(--pn2);border-radius:10px;padding:8px 10px;white-space:pre-wrap}
 .empty{padding:22px 14px;color:var(--mut)}
 </style>
-<div class="lt"><h2>Attività e micro task</h2><div class="seg" id="lmode"><button data-m="all">Tutte</button><button data-m="day">Del giorno</button><button data-m="open">Da completare</button></div><input id="q" type="search" placeholder="Cerca…" aria-label="Cerca nelle task"><button class="pri ed" id="newm">＋ Nuova attività</button></div>
+<div class="lt"><h2>Attività e micro task</h2><div class="seg" id="lmode"><button data-m="all">Tutte</button><button data-m="day">Del giorno</button><button data-m="open">Da completare</button><button data-m="done">Completate</button></div><input id="q" type="search" placeholder="Cerca…" aria-label="Cerca nelle task"><button class="pri ed" id="newm">＋ Nuova attività</button></div>
 <section class="card acc" id="acc"></section>
 
 <style>
-.trash{margin-top:14px;padding:4px 14px}.trash summary{cursor:pointer;padding:10px 0;color:var(--mut)}
+.trash{margin:28px 0 0;padding:0;background:none;border:0}.trash summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);padding:6px 10px;border-radius:999px;list-style:none}.trash summary::-webkit-details-marker{display:none}.trash summary:hover{background:var(--pn)}
+.trash[open]>div,.trash[open]>#trl{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:6px 12px;margin-top:6px}
+.bk button,.bk label{font-size:13px;min-height:34px!important;padding:4px 10px!important}
 .tr{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--ln);font-size:14px}.tr span{flex:1}
 .bk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--mut)}
 </style>
@@ -6121,8 +6155,8 @@ kDkdyigD/9k="/>
  <p class="mut sm hint" style="margin:10px 0 0">Gli switch mostrano sulla mappa e nelle liste solo le attività delle persone accese.</p>
 </aside>
 </div>
-<details class="card trash" id="trash"><summary>Cestino e backup</summary><div id="trl"></div>
-<div class="bk"><button id="bkd">Scarica backup</button><label class="ed" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink)">Importa backup<input type="file" id="bki" accept=".json,application/json" hidden></label><span id="bkm">Niente si cancella davvero: le attività eliminate restano qui finché non le ripristini.</span></div></details>
+<details class="trash" id="trash"><summary>🗑 Cestino e backup</summary><div id="trl"></div>
+<div class="bk" style="margin-top:6px"><button id="bkd">Scarica backup</button><label class="ed" style="display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink)">Importa backup<input type="file" id="bki" accept=".json,application/json" hidden></label><span id="bkm">Niente si cancella davvero: le attività eliminate restano qui finché non le ripristini.</span></div></details>
 
 <style>
 dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100% - 24px));background:var(--pn);color:var(--ink);box-shadow:0 20px 60px #0006}
@@ -6131,8 +6165,8 @@ dialog::backdrop{background:#0008}
 .dlg label,.dlg .lab{display:grid;gap:6px;font-size:14px;color:var(--mut)}.dlg .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dlg .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.dlg .acts .del{margin-right:auto;color:var(--red)}
 .pchips{display:flex;flex-wrap:wrap;gap:6px}
-.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--blk);color:var(--onb);border-radius:10px;padding:10px 14px;display:none;gap:12px;align-items:center;z-index:9;font-size:14px}
-.toast.show{display:flex}.toast button{min-height:32px;background:transparent;color:inherit;border-color:currentColor}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--blk);color:var(--onb);border-radius:10px;padding:10px 14px;display:none;gap:12px;align-items:center;z-index:9;font-size:14px}
+.toast.show{display:flex}.toast button{white-space:nowrap;flex:none;min-height:32px;background:transparent;color:inherit;border-color:currentColor}
 .ro .ed{display:none!important}.ro #acc :is(input,select,textarea){pointer-events:none}
 </style>
 <dialog id="dlg"><form class="dlg" id="mf" method="dialog">
@@ -6210,7 +6244,7 @@ const mVis=m=>{const ps=(m.people||[]).filter(person);return ps.length?ps.some(p
 const actOn=(m,d)=>isD(m.start)&&m.start<=d&&d<=(m.end||m.start);
 const occ=(m,d)=>!m.done&&actOn(m,d);
 const macros=()=>live(S.macros).sort((a,b)=>(a.start||'').localeCompare(b.start||'')||(a.title||'').localeCompare(b.title||''));
-const microsOf=id=>live(S.micros).filter(x=>x.macro==id).sort((a,b)=>(a.created||0)-(b.created||0));
+const microsOf=id=>live(S.micros).filter(x=>x.macro==id).sort((a,b)=>(!!a.done-!!b.done)||(a.created||0)-(b.created||0));
 
 /* ---------- salvataggio ---------- */
 const SY={live:'Salvato e condiviso',saving:'Salvataggio…',err:'Non salvato: controlla la connessione',local:'Database non collegato: dati solo su questo browser',ro:'Sola lettura: il database rifiuta le modifiche (controlla le regole)',off:'Offline: modifiche tenute sul dispositivo, partono appena torna la rete',slow:'Connessione lenta: dati forse non aggiornati'};
@@ -6273,9 +6307,12 @@ $('pickx').onclick=()=>{pick=null;sel.clear();renderAll()};
 /* ---------- giorno ---------- */
 function setDay(d){if(!isD(d))return;day=d;const w=weekStart(d);if(!wk||d<wk||d>=addD(wk,21))wk=addD(w,-7);renderAll()}
 const weekStart=d=>{const x=pd(d);const g=(x.getDay()+6)%7;x.setDate(x.getDate()-g);return iso(x)};
-function renderDay(){$('dlab').innerHTML=esc(fmt(day,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase()))+(day==TODAY?' <span class="today">· oggi</span>':'');$('dinp').value=day}
+const narrow=()=>matchMedia('(max-width:600px)').matches;
+function renderDay(){$('dlab').innerHTML=esc(fmt(day,narrow()?{weekday:'short',day:'numeric',month:'short'}:{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase()))+(day==TODAY?' <span class="today">· oggi</span>':'');$('dinp').value=day}
 $('dprev').onclick=()=>setDay(addD(day,-1));$('dnext').onclick=()=>setDay(addD(day,1));$('dtoday').onclick=()=>setDay(TODAY);
 $('dinp').onchange=e=>setDay(e.target.value);
+$('dlab').onclick=()=>{if(!narrow())return;try{$('dinp').showPicker()}catch(e){$('dinp').focus()}};
+addEventListener('resize',()=>renderDay());
 $('wprev').onclick=()=>{wk=addD(wk,-7);renderGantt()};$('wnext').onclick=()=>{wk=addD(wk,7);renderGantt()};
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,dialog'))return;if(e.key=='ArrowLeft')setDay(addD(day,-1));if(e.key=='ArrowRight')setDay(addD(day,1))});
 
@@ -6290,7 +6327,7 @@ function renderGantt(){
  $('gempty').textContent=ms.length?'':`Nessuna attività tra il ${fmt(wk)} e il ${fmt(end)} per le persone selezionate.`;
 }
 $('gg').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d)return setDay(d.dataset.d);const m=e.target.closest('[data-m]');if(m)focusMacro(m.dataset.m)});
-function focusMacro(id){openM.add(id);if(lmode!='all'){lmode='all'}renderList();const el=document.querySelector(`#acc details[data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function focusMacro(id){openM.add(id);const m=S.macros.find(x=>x.id==id);lmode=m&&m.done?'done':'all';renderList();const el=document.querySelector(`#acc details[data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 
 /* ---------- persone ---------- */
 function renderPeople(){
@@ -6322,7 +6359,7 @@ function renderSel(){
  $('selp').innerHTML=`<div class="row"><b>Selezionati:</b>${zs.map(z=>`<span class="pl">${esc(zName(z))}<button data-uz="${esc(z)}" aria-label="Togli">✕</button></span>`).join('')}<button class="ib" id="selx">Svuota</button><span style="flex:1"></span><button class="pri ed" id="selnew">＋ Nuova attività qui</button></div>`+
   (ms.length?`<div class="mut sm">Attività in questi spazi (tutte le date):</div>`+listMini(ms):'<div class="mut">Nessuna attività pianificata in questi spazi.</div>');
 }
-const listMini=ms=>ms.map(m=>{const mi=microsOf(m.id),d=mi.filter(x=>x.done).length;return `<button class="mi" data-fm="${esc(m.id)}"><span class="dot" style="--c:${okc(m.color)}"></span><span style="flex:1"><b>${esc(m.title)}</b> <span class="mut sm">${esc(fmt(m.start))}–${esc(fmt(m.end||m.start))} · ${esc((m.zones||[]).map(zName).join(', ')||'nessuno spazio')}</span></span>${avs(m.people)}<span class="ct">${d}/${mi.length}</span></button>`}).join('');
+const listMini=ms=>ms.map(m=>{const mi=microsOf(m.id),d=mi.filter(x=>x.done).length;return `<button class="mi" data-fm="${esc(m.id)}"><span class="dot" style="--c:${okc(m.color)}"></span><span class="mt"><b>${m.done?'✓ ':''}${esc(m.title)}</b><small>${esc(fmt(m.start))}–${esc(fmt(m.end||m.start))} · ${esc((m.zones||[]).map(zName).join(', ')||'nessuno spazio')}</small></span>${avs(m.people)}<span class="ct">${d}/${mi.length}</span></button>`}).join('');
 const avs=ids=>'<span style="display:inline-flex;padding-left:6px">'+(ids||[]).map(person).filter(p=>p&&!p.deleted).map(p=>`<span class="av s" style="--c:${okc(p.color)}" title="${esc(p.name)}">${esc(ini(p.name))}</span>`).join('')+'</span>';
 $('selp').addEventListener('click',e=>{const u=e.target.closest('[data-uz]');if(u){sel.delete(u.dataset.uz);return renderAll()}
  if(e.target.id=='selx'){sel.clear();return renderAll()}if(e.target.id=='selnew')return openEditor(null);
@@ -6332,13 +6369,13 @@ $('selp').addEventListener('click',e=>{const u=e.target.closest('[data-uz]');if(
 let listDirty=false;
 function renderList(){
  const a=document.activeElement;if(a&&a.closest('#acc')&&a.matches('input:not([type=checkbox]),textarea,select')){listDirty=true;return}listDirty=false;
- document.querySelectorAll('#lmode button').forEach(b=>b.classList.toggle('on',b.dataset.m==lmode));
+ document.querySelectorAll('#lmode button').forEach(b=>{b.classList.toggle('on',b.dataset.m==lmode);if(b.dataset.m=='done'){const n=live(S.macros).filter(m=>m.done).length;b.textContent='Completate'+(n?' ('+n+')':'')}});
  const qq=q.toLowerCase(),pOpts=sel0=>'<option value="">— nessuno —</option>'+live(S.people).map(p=>`<option value="${esc(p.id)}"${p.id==sel0?' selected':''}>${esc(p.name)}</option>`).join('');
  const ms=macros().filter(m=>{const mi=microsOf(m.id);
   const vis=mVis(m)||mi.some(x=>x.person&&pVis(x.person));if(!vis)return false;
-  if(lmode=='day'&&!actOn(m,day))return false;if(lmode=='open'&&(m.done||mi.length&&mi.every(x=>x.done)))return false;
+  if(lmode=='done'?!m.done:m.done)return false;if(lmode=='day'&&!actOn(m,day))return false;if(lmode=='open'&&mi.length&&mi.every(x=>x.done))return false;
   if(qq&&!(m.title+' '+(m.note||'')+' '+mi.map(x=>x.text).join(' ')+' '+(m.zones||[]).map(zName).join(' ')).toLowerCase().includes(qq))return false;return true});
- if(!ms.length){$('acc').innerHTML=`<div class="empty">${S.macros.length?'Nessuna attività con questi filtri.':'Ancora nessuna attività. Seleziona degli spazi sulla mappa e premi «Nuova attività qui».'}</div>`;return}
+ if(!ms.length){$('acc').innerHTML=`<div class="empty">${S.macros.length?(lmode=='done'?'Nessuna attività completata.':'Nessuna attività con questi filtri.'):'Ancora nessuna attività. Seleziona degli spazi sulla mappa e premi «Nuova attività qui».'}</div>`;return}
  $('acc').innerHTML=ms.map(m=>{const mi=microsOf(m.id),dn=mi.filter(x=>x.done).length,pc=mi.length?Math.round(dn/mi.length*100):0;
   const shown=mi.filter(x=>!x.person||pVis(x.person)||!person(x.person));
   return `<details data-id="${esc(m.id)}" class="${m.done?'mdone':''}"${openM.has(m.id)?' open':''}><summary><button type="button" class="ck ed" data-ma="done" aria-pressed="${!!m.done}" title="${m.done?'Riapri attività':'Segna attività come completata'}" aria-label="${m.done?'Riapri attività':'Segna attività come completata'}">✓</button><span class="dot" style="--c:${okc(m.color)}"></span><span class="sm1"><b>${esc(m.title)}${m.done?' · completata':''}</b><small>${esc(fmt(m.start))} – ${esc(fmt(m.end||m.start))} · ${esc((m.zones||[]).map(zName).join(', ')||'nessuno spazio')}${byl(m)?' · modificata da '+esc(byl(m)):''}</small></span>${avs(m.people)}<span class="bar"><i style="width:${pc}%"></i></span><span class="ct">${dn}/${mi.length}</span></summary>
