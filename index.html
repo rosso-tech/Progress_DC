@@ -6469,7 +6469,7 @@ addEventListener('keydown',e=>{if(e.key=='/'&&!e.target.closest('input,textarea,
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fxAdd=(html,css,ms)=>{const d=document.createElement('i');d.className='fx '+css.c;d.innerHTML=html||'';d.setAttribute('style',css.s);document.body.appendChild(d);setTimeout(()=>d.remove(),ms)};
 let eggT=0;
-function egg(q){const map={'terremoto':shake,'spritz':spritz,'aperitivo':spritz,'logo piu grande':bigLogo,'comic sans':comic,'ruspa':()=>ruspaGame(),'demolizione':()=>demolizione(),'gravita':()=>gravita(),'acqua alta':()=>acquaAlta(),'ufo':()=>ufo(),'piccione':()=>piccione(),'kaiju':()=>kaiju(),'disco':()=>disco()};const f=map[q];if(!f)return false;
+function egg(q){const map={'terremoto':shake,'spritz':spritz,'aperitivo':spritz,'logo piu grande':bigLogo,'comic sans':comic,'ruspa':()=>ruspaGame(),'demolizione':()=>demolizione(),'gravita':()=>gravita(),'acqua alta':()=>acquaAlta(),'ufo':()=>ufo(),'piccione':()=>piccione(),'kaiju':()=>kaiju(),'disco':()=>disco(),'paolone':()=>paolone(),'facchini':()=>facchini(),'facchino':()=>facchini()};const f=map[q];if(!f)return false;
  clearTimeout(eggT);eggT=setTimeout(()=>{$('gq').value='';$('gres').hidden=true;f()},250);return true}
 function shake(){const s=$('svg');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');setTimeout(()=>s.classList.remove('shake'),2000)}
 function spritz(){if(calm())return;const prev=sel;sel=new Set(['T138']);renderMap();setTimeout(()=>{sel=prev;renderMap()},4200);
@@ -6649,6 +6649,42 @@ async function disco(){if(busy||calm())return;busy=true;let ac=null;try{ac=new (
   app.animate([{transform:'scale(1)'},{transform:'scale(1.012) translateY(-3px)'},{transform:'scale(1)'}],{duration:beat*1000*.8,easing:'ease-out'});await sleep(beat*1000)}
  ball.style.transform='translate(-50%,-260px)';lights.remove();renderMap();await sleep(1000);ball.remove();if(ac)ac.close();busy=false}
 
+
+
+/* 17. paolone (personaggio inventato) */
+const PAO=pix(["........hhhhhhh.........", "......hhhhhhhhhhh.......", ".....hhhhhhhhhhhhh......", "....hhsssssssssssshh....", "...hssssssssssssssssh...", "...ssssssssssssssssss...", "..sssbbbsssssssbbbssss..", "..ssssssssssssssssssss..", ".ssssweesssssssweessss..", ".ssssweesssssssweesssss.", ".sssssssssddsssssssssss.", ".sppssssssddssssssspsss.", ".spppsssssddsssssspppss.", ".sppssmmmmmmmmmmmssppss.", ".sssmmmmmmmmmmmmmmmssss.", "..ssmmmssrrrrrssmmmsss..", "..ssssssrrrrrrrsssssss..", "..sssssssrrrrrsssssss...", "...ssssssssssssssssss...", "...dssssssssssssssssd...", "....ddssssssssssssdd....", ".....sssssssssssssss....", "......dsssssssssssd.....", "........ddddddddd......."],{"h": "#3b2a20", "s": "#f2c29b", "d": "#d99f74", "b": "#3b2a20", "w": "#ffffff", "e": "#171a20", "p": "#f08a8a", "m": "#4a3326", "r": "#a8323a"},1).replace('</svg>','<g class="wk" style="display:none"><rect x="5" y="8" width="3" height="2" fill="#f2c29b"/><rect x="5" y="9" width="3" height=".7" fill="#3b2a20"/></g></svg>');
+async function paolone(){if(busy||calm())return;busy=true;const W=Math.min(360,innerWidth*.7);
+ const p=el('div',`left:50%;bottom:0;width:${W}px;transform:translate(-50%,110%);z-index:92;filter:drop-shadow(0 -6px 18px #0003)`,PAO.replace('width="24" height="24"',`width="${W}" height="${W}"`));
+ await p.animate([{transform:'translate(-50%,110%)'},{transform:'translate(-50%,8%)'},{transform:'translate(-50%,14%)'}],{duration:900,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'forwards'}).finished;
+ for(const r of [-7,7,-4,0])await p.animate([{transform:'translate(-50%,14%) rotate(0)'},{transform:`translate(-50%,14%) rotate(${r}deg)`}],{duration:380,fill:'forwards',easing:'ease-in-out'}).finished;
+ const wk=p.querySelector('.wk');wk.style.display='';await sleep(450);wk.style.display='none';await sleep(500);
+ await p.animate([{transform:'translate(-50%,14%)'},{transform:'translate(-50%,112%)'}],{duration:650,easing:'ease-in',fill:'forwards'}).finished;p.remove();busy=false}
+
+/* 18. facchini: arrivano da tutti i lati e portano via i tunnel, poi li riportano */
+const FAC=pix(["....cccc....", "...cccccc...", "..ccccccccc.", "...ssssss...", "...sesses...", "...ssssss...", "....ssss....", ".a.oooooo.a.", ".aooooooooa.", "..oowwwwoo..", "..oooooooo..", "...bbbbbb...", "...bb..bb...", "...bb..bb...", "..kkk..kkk.."],{"c": "#e82127", "s": "#f2c29b", "e": "#171a20", "o": "#3e6ae1", "w": "#f2b705", "a": "#f2c29b", "b": "#2c3e66", "k": "#171a20"},3);
+async function facchini(){if(busy||calm())return;busy=true;scrollTo({top:0,behavior:'smooth'});await sleep(500);
+ if(!document.getElementById('walkkf')){const s=document.createElement('style');s.id='walkkf';s.textContent='@keyframes walk{0%,100%{translate:0 0}50%{translate:0 -4px}}.walk{animation:walk .28s steps(2) infinite}';document.head.appendChild(s)}
+ const svg=$('svg'),sc=svg.getScreenCTM().a,sides=['L','R','T','B'],jobs=[];toast('📦 Trasloco in corso…');
+ ZONES.forEach(([n,a,b],i)=>{const r=tRect(n);if(!r)return;const side=sides[(i*7+n)%4],cx=r.left+r.width/2,cy=r.top+r.height/2,pw=36,ph=45;
+  const out=side=='L'?[-(cx+r.width),0]:side=='R'?[innerWidth-cx+r.width,0]:side=='T'?[0,-(cy+r.height)]:[0,innerHeight-cy+r.height];
+  const start=[cx-pw/2+out[0],cy-ph/2+out[1]],stop=[cx-pw/2,cy-ph/2];
+  const f=el('div',`left:0;top:0;transform:translate(${start[0]}px,${start[1]}px);z-index:83`,FAC);f.firstChild.classList.add('walk');
+  const id='fc'+n+Date.now(),cp=sv('clipPath',{id});sv('rect',{x:a,y:46,width:b-a,height:250},cp);
+  jobs.push({n,a,b,f,cp,id,out,start,stop,delay:Math.random()*500})});
+ // arrivo
+ await Promise.all(jobs.map(j=>j.f.animate([{transform:`translate(${j.start[0]}px,${j.start[1]}px)`},{transform:`translate(${j.stop[0]}px,${j.stop[1]}px)`}],{duration:1100,delay:j.delay,easing:'linear',fill:'forwards'}).finished));
+ // presa e via
+ jobs.forEach(j=>{j.hole=sv('rect',{x:j.a+2,y:52,width:j.b-j.a-4,height:240,rx:4,fill:'#f4f4f4',stroke:'#9aa0a6','stroke-dasharray':'6 5'});j.g=sv('g',{});const inner=sv('g',{'clip-path':`url(#${j.id})`},j.g);sv('use',{href:'#planG'},inner)});
+ await sleep(250);
+ const go=(j,back)=>{const dx=j.out[0]/sc,dy=j.out[1]/sc,k=back?-1:1,o=[{transform:back?`translate(${dx}px,${dy}px)`:'translate(0,0)'},{transform:back?'translate(0,0)':`translate(${dx}px,${dy}px)`}],
+  of=[{transform:`translate(${back?j.start[0]:j.stop[0]}px,${back?j.start[1]:j.stop[1]}px)`},{transform:`translate(${back?j.stop[0]:j.start[0]}px,${back?j.stop[1]:j.start[1]}px)`}],opt={duration:1700,delay:j.delay,easing:'ease-in-out',fill:'forwards'};
+  if(back)j.f.style.transform='scaleX(-1)';return Promise.all([j.g.animate(o,opt).finished,j.f.animate(of,opt).finished])};
+ await Promise.all(jobs.map(j=>go(j,false)));
+ toast('📦 Tunnel portati via. Tornano subito…');await sleep(2200);
+ await Promise.all(jobs.map(j=>go(j,true)));
+ jobs.forEach(j=>{j.hole.remove();j.g.remove();j.cp.remove()});
+ await Promise.all(jobs.map(j=>j.f.animate([{transform:`translate(${j.stop[0]}px,${j.stop[1]}px)`},{transform:`translate(${j.start[0]}px,${j.start[1]}px)`}],{duration:900,easing:'linear',fill:'forwards'}).finished));
+ jobs.forEach(j=>j.f.remove());busy=false}
 
 /* ---------- avvio ---------- */
 setDay(TODAY);
